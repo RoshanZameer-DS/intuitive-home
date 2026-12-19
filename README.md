@@ -4,7 +4,7 @@ A predictive-intelligence stack for smart-home telemetry, built end to end: devi
 
 **All data is synthetic.** A simulator generates Home Assistant-style events (presence, motion, temperature, energy, door, robot vacuum) for residents with weekday and weekend routines, and injects energy faults so the alarms can be scored. No real homes, people or companies. Not affiliated with any company.
 
-**Dashboard:** `streamlit run streamlit_app.py` (reads the small files in `dashboard_data/`).
+**Live dashboard:** https://intuitive-home.streamlit.app/ (precomputed results on simulated data). Locally: `streamlit run streamlit_app.py` (reads the small files in `dashboard_data/`).
 **Everything else:** `pip install -r requirements-full.txt`, then `pytest` (18 tests).
 
 ```
