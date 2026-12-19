@@ -1,0 +1,52 @@
+[
+ {
+  "predicted": 0.007,
+  "observed": 0.008,
+  "n": 2620
+ },
+ {
+  "predicted": 0.144,
+  "observed": 0.134,
+  "n": 484
+ },
+ {
+  "predicted": 0.238,
+  "observed": 0.167,
+  "n": 132
+ },
+ {
+  "predicted": 0.356,
+  "observed": 0.418,
+  "n": 55
+ },
+ {
+  "predicted": 0.463,
+  "observed": 0.559,
+  "n": 245
+ },
+ {
+  "predicted": 0.537,
+  "observed": 0.612,
+  "n": 268
+ },
+ {
+  "predicted": 0.656,
+  "observed": 0.737,
+  "n": 205
+ },
+ {
+  "predicted": 0.755,
+  "observed": 0.828,
+  "n": 349
+ },
+ {
+  "predicted": 0.843,
+  "observed": 0.904,
+  "n": 543
+ },
+ {
+  "predicted": 0.996,
+  "observed": 0.996,
+  "n": 7879
+ }
+]

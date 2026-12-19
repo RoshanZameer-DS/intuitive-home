@@ -1,0 +1,13 @@
+{
+ "bronze_rows": 413989,
+ "silver_rows": 413989,
+ "gold_rows": 40320,
+ "homes": 60,
+ "days": 28,
+ "hours_per_home": 672,
+ "missing_values_in_gold": {
+  "temp_mean": 0,
+  "kw_mean": 0,
+  "present": 0
+ }
+}

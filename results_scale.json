@@ -1,0 +1,34 @@
+[
+ {
+  "homes": 10,
+  "events": 2455,
+  "simulate_s": 0.1,
+  "duckdb_bronze_to_gold_s": 0.5,
+  "duckdb_events_per_s": 4869,
+  "spark_silver_to_gold_s": 4.1
+ },
+ {
+  "homes": 100,
+  "events": 24006,
+  "simulate_s": 1.3,
+  "duckdb_bronze_to_gold_s": 0.7,
+  "duckdb_events_per_s": 34235,
+  "spark_silver_to_gold_s": 3.8
+ },
+ {
+  "homes": 1000,
+  "events": 241166,
+  "simulate_s": 7.4,
+  "duckdb_bronze_to_gold_s": 3.1,
+  "duckdb_events_per_s": 77901,
+  "spark_silver_to_gold_s": 10.2
+ },
+ {
+  "homes": 10000,
+  "events": 2412241,
+  "simulate_s": 77.5,
+  "duckdb_bronze_to_gold_s": 26.2,
+  "duckdb_events_per_s": 91963,
+  "spark_silver_to_gold_s": 38.1
+ }
+]

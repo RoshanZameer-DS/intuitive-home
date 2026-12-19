@@ -1,0 +1,14 @@
+-r requirements.txt
+duckdb
+paho-mqtt
+amqtt
+pyspark
+scikit-learn
+torch
+onnx
+onnxruntime
+onnxscript
+chromadb
+langchain-text-splitters
+langgraph
+pytest

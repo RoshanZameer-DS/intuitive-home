@@ -1,0 +1,82 @@
+{
+ "memory_built_from": "days before 2026-06-24",
+ "memory_chunks": 1620,
+ "retrieval_hit_at_1": {
+  "when does the resident usually leave and come back on weekdays": 1.0,
+  "what is the typical indoor temperature and energy use": 1.0,
+  "were there any unusual energy spikes": 1.0
+ },
+ "retrieval_hit_at_3": {
+  "when does the resident usually leave and come back on weekdays": 1.0,
+  "what is the typical indoor temperature and energy use": 1.0,
+  "were there any unusual energy spikes": 1.0
+ },
+ "agent_precool_decisions": {
+  "away_hours_evaluated": 2036,
+  "home_3h_later_share": 0.318,
+  "reactive (never anticipates)": {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  "routine memory only": {
+   "precision": 0.842,
+   "recall": 0.593,
+   "f1": 0.696
+  },
+  "forecast model only": {
+   "precision": 0.874,
+   "recall": 0.815,
+   "f1": 0.843
+  },
+  "agent (memory + forecast, tuned rule)": {
+   "precision": 0.848,
+   "recall": 0.86,
+   "f1": 0.854
+  }
+ },
+ "k_anonymity_profile_release": {
+  "homes": 60,
+  "k_before": 1,
+  "target_k": 3,
+  "k_after": 29,
+  "levels": {
+   "avg_kw": 1,
+   "avg_temp": 1
+  },
+  "rows_suppressed": 0
+ },
+ "dp_mean_kw": {
+  "true": 0.7359,
+  "eps=0.1": 0.7365,
+  "eps=1.0": 0.7358,
+  "eps=10.0": 0.7358
+ },
+ "right_to_erase_home_00007": {
+  "bronze": 6720,
+  "silver": 6720,
+  "gold": 672,
+  "vector_chunks": 27
+ },
+ "retention_30d_bronze_removed": {
+  "bronze": 9,
+  "silver": 0
+ },
+ "llm_explanations_gemma3_4b": [
+  {
+   "action": "PRECOOL",
+   "reason": "forecast 90% home in 3 h",
+   "llm_sentence": "The smart home initiated cooling due to an imminent arrival."
+  },
+  {
+   "action": "SETBACK",
+   "reason": "forecast only 2% home in 3 h",
+   "llm_sentence": "The smart home adjusted the temperature to conserve energy due to a low occupancy forecast."
+  },
+  {
+   "action": "HOLD_SETBACK",
+   "reason": "no clear return signal yet",
+   "llm_sentence": "The smart home is maintaining the warmer energy-saving setting due to a lack of a clear return signal."
+  }
+ ]
+}

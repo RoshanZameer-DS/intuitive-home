@@ -1,0 +1,117 @@
+{
+ "data": {
+  "homes": 60,
+  "days": 28,
+  "synthetic": true
+ },
+ "forecast_3h_ahead_presence": {
+  "n_train": 31560,
+  "n_test": 7020,
+  "test_share_home": 0.71,
+  "persistence (home now = home in 3h)": {
+   "accuracy": 0.8154,
+   "f1": 0.87
+  },
+  "same hour yesterday": {
+   "accuracy": 0.8634,
+   "f1": 0.9
+  },
+  "gradient boosting": {
+   "accuracy": 0.9541,
+   "f1": 0.9677,
+   "auc": 0.9915
+  },
+  "PyTorch GRU (24h window)": {
+   "accuracy": 0.9605,
+   "f1": 0.9725,
+   "auc": 0.9917
+  }
+ },
+ "anomaly_detection": {
+  "hours": 40320,
+  "injected_spike_hours": 327,
+  "isolation forest": {
+   "avg_precision": 0.7883,
+   "auc": 0.9804,
+   "precision_at_k": 0.7217
+  },
+  "plain kW threshold": {
+   "avg_precision": 0.9303,
+   "auc": 0.9694,
+   "precision_at_k": 0.9266
+  }
+ },
+ "rl_climate_cost_per_day": {
+  "always cool to 23": 18.765,
+  "rule: 23 home / 27 away": 17.004,
+  "learned Q policy": 15.601,
+  "learned saves vs rule (mean cost per day, 95% CI)": [
+   1.045,
+   1.761
+  ]
+ },
+ "inference": {
+  "torch fp32": {
+   "accuracy": 0.9605,
+   "max_abs_logit_diff_vs_torch": 0.0,
+   "size_kb": null,
+   "p50_ms": 3.36,
+   "p95_ms": 4.736
+  },
+  "torch int8 (dynamic)": {
+   "accuracy": 0.9605,
+   "max_abs_logit_diff_vs_torch": 0.13714,
+   "size_kb": null,
+   "p50_ms": 5.164,
+   "p95_ms": 7.524
+  },
+  "onnx fp32": {
+   "accuracy": 0.9605,
+   "max_abs_logit_diff_vs_torch": 0.0,
+   "size_kb": 18.2,
+   "p50_ms": 0.109,
+   "p95_ms": 0.112
+  },
+  "onnx int8 (dynamic)": {
+   "accuracy": 0.9584,
+   "max_abs_logit_diff_vs_torch": 0.74644,
+   "size_kb": 19.8,
+   "p50_ms": 0.116,
+   "p95_ms": 0.135
+  }
+ },
+ "scale": [
+  {
+   "homes": 10,
+   "events": 2455,
+   "simulate_s": 0.1,
+   "duckdb_bronze_to_gold_s": 0.5,
+   "duckdb_events_per_s": 4869,
+   "spark_silver_to_gold_s": 4.1
+  },
+  {
+   "homes": 100,
+   "events": 24006,
+   "simulate_s": 1.3,
+   "duckdb_bronze_to_gold_s": 0.7,
+   "duckdb_events_per_s": 34235,
+   "spark_silver_to_gold_s": 3.8
+  },
+  {
+   "homes": 1000,
+   "events": 241166,
+   "simulate_s": 7.4,
+   "duckdb_bronze_to_gold_s": 3.1,
+   "duckdb_events_per_s": 77901,
+   "spark_silver_to_gold_s": 10.2
+  },
+  {
+   "homes": 10000,
+   "events": 2412241,
+   "simulate_s": 77.5,
+   "duckdb_bronze_to_gold_s": 26.2,
+   "duckdb_events_per_s": 91963,
+   "spark_silver_to_gold_s": 38.1
+  }
+ ]
+}

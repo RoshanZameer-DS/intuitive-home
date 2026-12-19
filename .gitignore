@@ -1,0 +1,7 @@
+lake/
+lake_ml/
+scale.log
+scale_tmp/
+*.log
+__pycache__/
+.pytest_cache/
