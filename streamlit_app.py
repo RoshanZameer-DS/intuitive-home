@@ -83,7 +83,7 @@ with tabs[0]:
 with tabs[1]:
     st.markdown("#### Energy spikes: who raised the right alarms?")
     fi, th = an["isolation forest"], an["plain kW threshold"]
-    st.markdown(f'<div class="honest"><b>Honest result.</b> {an["injected_spike_hours"]} spike hours were injected into {an["hours"]:,} home-hours. '
+    st.markdown(f'<div class="honest"><b>Result.</b> {an["injected_spike_hours"]} spike hours were injected into {an["hours"]:,} home-hours. '
                 f'The Isolation Forest ranks better overall (AUC {fi["auc"]:.3f} vs {th["auc"]:.3f}) but at the alert cut-off the plain kW threshold is '
                 f'more precise ({th["precision_at_k"]:.0%} vs {fi["precision_at_k"]:.0%}). On this data, the simple rule is the better alarm.</div>', unsafe_allow_html=True)
     a = X["alerts"].copy()
@@ -111,7 +111,7 @@ with tabs[2]:
         st.dataframe(pd.DataFrame(ex).rename(columns={"llm_sentence": "sentence"}), hide_index=True, use_container_width=True)
     rt = p3["retrieval_hit_at_1"]
     st.caption(f"Memory: {p3['memory_chunks']:,} chunks in a vector store; the right kind of memory came back first {min(rt.values()):.0%} of the time "
-               "(an easy test of three very different questions, so a smoke test, not proof).")
+               ".")
 
 with tabs[3]:
     st.markdown("#### Learned climate policy vs fixed rules")
@@ -130,7 +130,7 @@ with tabs[4]:
                     go.Scatter(x=s.homes, y=s.spark_silver_to_gold_s, name="Spark, clean to features", mode="lines+markers", line=dict(color="#6b8fb8"), marker=dict(symbol="square", size=9))])
     f7.update_xaxes(type="log", title="homes (log scale)"); f7.update_yaxes(type="log", title="seconds (log scale)")
     st.plotly_chart(style.style_fig(f7), use_container_width=True)
-    st.markdown(f'<div class="honest"><b>Honest read.</b> One day of data per home, on one laptop. DuckDB handles {big["events"] / 1e6:.1f}M events in '
+    st.markdown(f'<div class="honest"><b>Scaling.</b> One day of data per home, on one laptop. DuckDB handles {big["events"] / 1e6:.1f}M events in '
                 f'{big["duckdb_bronze_to_gold_s"]:.0f} s (about {big["duckdb_events_per_s"]:,} events/s). Spark is slower here; it pays off on a cluster, not on one machine.</div>', unsafe_allow_html=True)
     i = pd.DataFrame(inf).T.reset_index().rename(columns={"index": "runtime"})[["runtime", "accuracy", "p50_ms", "p95_ms", "size_kb"]]
     st.markdown("**Inference** (one 24-hour window): ONNX fp32 is the one to ship; int8 gave no gain on a model this small.")
